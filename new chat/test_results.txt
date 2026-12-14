@@ -1,0 +1,22 @@
+test_analysis_elf (test_b3.Tests.test_analysis_elf) ... ok
+test_corrupted_extent (test_b3.Tests.test_corrupted_extent) ... ok
+test_end_to_end_mock (test_b3.Tests.test_end_to_end_mock) ... ok
+test_entries_merge (test_b3.Tests.test_entries_merge) ... ok
+test_import (test_b3.Tests.test_import) ... ok
+test_iso (test_b3.Tests.test_iso) ... ISO: /tmp/tmpsefmvxmn/Budokai 3 [USA].iso
+ELF: SLUS_209.98, exact USA revision
+ok
+test_multiple_isos (test_b3.Tests.test_multiple_isos) ... ISO: /tmp/tmph11sv1tm/two.iso
+ELF: SLUS_209.98, exact USA revision
+ok
+test_patch_idempotent (test_b3.Tests.test_patch_idempotent) ... ok
+test_real_elf (test_b3.Tests.test_real_elf) ... ok
+test_wrong_boot (test_b3.Tests.test_wrong_boot) ... ok
+test_wrong_disc_revision (test_b3.Tests.test_wrong_disc_revision) ... ok
+test_wrong_elf (test_b3.Tests.test_wrong_elf) ... ok
+test_wrong_loose_elf (test_b3.Tests.test_wrong_loose_elf) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.169s
+
+OK
