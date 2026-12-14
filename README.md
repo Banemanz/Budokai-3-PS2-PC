@@ -1,12 +1,22 @@
-# Budokai 3 PC Recomp — USA proof-of-concept builder
+# Budokai 3 PC Recomp — playable USA proof of concept
 
-**Status:** Game-specific build integration and validation tooling, not a verified playable port. The actual static translator/runtime and matching-decompilation repository are fetched on the first build. No copyrighted game ELF, ISO, generated game code, assets, BIOS, or precompiled game executable are included.
+**Status: Playable on Windows x64 — early proof of concept, limited testing.** The game successfully boots and reaches playable combat using the default recompilation build. Training Mode against a CPU opponent has been tested by the project owner. This is not yet a fully validated port. The static translator/runtime and matching-decompilation repository are fetched on the first build. No copyrighted game ELF, ISO, generated game code, assets, BIOS, or precompiled game executable are included.
+
+## Gameplay testing and performance
+
+Initial hands-on testing by the project owner confirmed:
+
+- Successful boot and entry into gameplay.
+- Playable Training Mode against a CPU opponent.
+- Reported stable 60 FPS at 4K on an AMD Ryzen 5 5600X and NVIDIA GeForce RTX 3060 Ti, with approximately one CPU core's worth of utilization and roughly 50% GPU utilization.
+
+These are preliminary observations, not comprehensive benchmarks or compatibility guarantees. Story/Dragon Universe, other modes, extended sessions, saving/loading, and broad character/stage coverage have not been extensively validated. Linux gameplay and Vita compatibility are not confirmed by this PC test. Bug reports and further testing are welcome.
 
 ## Windows x64 — quick start
 
 1. Extract the entire archive to a short writable path, e.g. `C:\B3PC`.
 2. Put your own uncompressed USA Budokai 3 ISO in the folder containing `Build.cmd`. It must boot `SLUS_209.98` and contain the exact ELF below. The loose executable is optional; if present, it must match the ISO byte-for-byte.
-3. Double-click `Build.cmd`. It downloads the two upstream projects and the upstream portable toolchain, imports matching-decompilation symbols/addresses, runs the native AOT/exploration build, and attempts to launch the result. Internet access and enough free space for tools and generated code are needed for the first build. There is no promise that the game reaches the menu.
+3. Double-click `Build.cmd`. It downloads the two upstream projects and the upstream portable toolchain, imports matching-decompilation symbols/addresses, runs the native AOT/exploration build, and attempts to launch the result. Internet access and enough free space for tools and generated code are needed for the first build. The default build has reached playable Training Mode in initial Windows testing; other systems and configurations may still encounter issues.
 4. After a successful build, use `Play.cmd`. The selected ISO stays outside the generated executable and is opened directly at launch. If several matching ISOs are present, drag the intended ISO onto the desired `.cmd` instead.
 
 | Launcher | Purpose |
@@ -63,6 +73,6 @@ Check `logs/build.log`, `logs/play.log` and `logs/smoke.log`. Run `Collect_Logs.
 - Build metadata and symbol provenance live in `upstream/ps2-native-recomp/games/budokai3-usa/`.
 - The `new chat/` directory documents the next engineering pass and verification status.
 
-## Validation performed before delivery
+## Build-tool validation and subsequent gameplay testing
 
-13 Python tests passed on Linux using the actual uploaded ELF and synthetic disc/decomp fixtures. The original ELF was verified by hash, and Linux `readelf` accepted the constructed analysis ELF, including `.text` and function symbols. The end-to-end build/launch orchestration test used mocked translator and runner processes, **not actual PS2 gameplay**. GitHub DNS/network access was unavailable in the execution sandbox, and no full game ISO was supplied; the real upstream compilation, Windows launcher execution, title-screen boot and Vita performance remain untested. The first actual user build may need further game-specific fixes.
+13 Python tests passed on Linux using the actual uploaded ELF and synthetic disc/decomp fixtures. The original ELF was verified by hash, and Linux `readelf` accepted the constructed analysis ELF, including `.text` and function symbols. The end-to-end build/launch orchestration test used mocked translator and runner processes, **not actual PS2 gameplay**. GitHub DNS/network access was unavailable in the original execution sandbox, and no full game ISO was supplied there. Subsequent hands-on Windows testing by the project owner confirmed a successful real build, boot and playable Training Mode against a CPU opponent, as described above. Wider gameplay coverage, Linux execution and Vita performance remain unverified. Further game-specific fixes may still be necessary.
