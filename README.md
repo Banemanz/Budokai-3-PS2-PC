@@ -8,7 +8,7 @@ Initial hands-on testing by the project owner confirmed:
 
 - Successful boot and entry into gameplay.
 - Playable Training Mode against a CPU opponent.
-- Reported stable 60 FPS at 4K on an AMD Ryzen 5 5600X and NVIDIA GeForce RTX 3060 Ti, with approximately one CPU core's worth of utilization and roughly 50% GPU utilization.
+- Reported stable 60 FPS at 4K on an AMD Ryzen 5 5600X and NVIDIA GeForce RTX 3060 Ti, with approximately 16% CPU utilization (as reported by RivaTuner) and typically around 30% GPU utilization, peaking at roughly 50% during the tested session.
 
 These are preliminary observations, not comprehensive benchmarks or compatibility guarantees. Story/Dragon Universe, other modes, extended sessions, saving/loading, and broad character/stage coverage have not been extensively validated. Linux gameplay and Vita compatibility are not confirmed by this PC test. Bug reports and further testing are welcome.
 
